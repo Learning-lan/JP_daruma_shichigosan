@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本文化小教室：達摩與七五三</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'Hiragino Sans', sans-serif;
+            background: #fdf8f0;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: #b22222;
+            letter-spacing: 0.05em;
+        }
+        .subhead {
+            text-align: center;
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e6d5b8;
+            padding-bottom: 0.8rem;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .tab-btn {
+            background: #e6d5b8;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #4a2c2c;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .tab-btn.active {
+            background: #b22222;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(178,34,34,0.3);
+        }
+        .tab-btn:hover {
+            background: #c0392b;
+            color: #fff;
+        }
+        .section {
+            display: none;
+            background: #fff;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid #f0e3d0;
+        }
+        .section.active {
+            display: block;
+        }
+        .topic-card {
+            background: #fefaf4;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #b22222;
+        }
+        .topic-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #b22222;
+        }
+        .topic-card h4 {
+            font-size: 1.1rem;
+            margin: 1rem 0 0.4rem;
+            color: #5a3e2b;
+            border-bottom: 1px dashed #d9b382;
+            padding-bottom: 0.2rem;
+        }
+        .topic-card ul {
+            padding-left: 1.6rem;
+            margin: 0.4rem 0;
+        }
+        .topic-card li {
+            margin-bottom: 0.3rem;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .quiz-item {
+            background: #fefaf4;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #d9b382;
+        }
+        .quiz-item .q {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: #3a2418;
+        }
+        .quiz-item .q span {
+            background: #b22222;
+            color: white;
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: white;
+            padding: 0.5rem 0.8rem;
+            border-radius: 30px;
+            border: 1px solid #e6d5b8;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .option:hover {
+            background: #f7f0e6;
+        }
+        .option input[type="radio"] {
+            accent-color: #b22222;
+            width: 1.1rem;
+            height: 1.1rem;
+            cursor: pointer;
+        }
+        .feedback {
+            font-weight: 500;
+            margin-top: 0.4rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+        .feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .btn-check {
+            background: #b22222;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.6rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-right: 0.8rem;
+        }
+        .btn-check:hover {
+            background: #8b1a1a;
+        }
+        .btn-reset {
+            background: transparent;
+            border: 1px solid #b22222;
+            color: #b22222;
+            padding: 0.5rem 1.6rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-reset:hover {
+            background: #f0e3d0;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            color: #999;
+        }
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .section { padding: 1.2rem; }
+            .tab-btn { padding: 0.5rem 1.2rem; font-size: 1rem; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎎 日本文化小教室</h1>
+<div class="subhead">達摩（だるま）與七五三（しちごさん）</div>
+
+<div class="tabs">
+    <button class="tab-btn active" data-tab="learn">📖 學習</button>
+    <button class="tab-btn" data-tab="quiz">✏️ 練習</button>
+</div>
+
+<!-- ========= 學習部分 ========= -->
+<div id="learn" class="section active">
+    <div class="topic-card">
+        <h3>🔴 達摩文化（だるま）</h3>
+        <p>達摩不倒翁是日本傳統的吉祥物，原型來自中國禪宗始祖菩提達摩面壁九年的坐禪姿態。其圓滾滾、重心在底部的造型，象徵著「<span class="highlight">七転び八起き</span>」（跌倒七次、站起八次）的不屈不撓精神。</p>
+        
+        <h4>📌 關鍵知識</h4>
+        <ul>
+            <li><strong>開眼儀式：</strong>購買祈願用的達摩時，眼睛是空白的。許願時先畫<strong>左眼</strong>（面對達摩的右邊），願望實現後再畫<strong>右眼</strong>，稱為「開眼」。</li>
+            <li><strong>顏色寓意：</strong>紅色最經典（開運必勝、家內安全），也有黑色（生意興隆）、金色（金運）、粉色（戀愛）、藍色（學業）等。</li>
+            <li><strong>臉部秘密：</strong>眉毛形似「鶴」，鬍鬚形似「龜」，象徵吉祥與長壽。</li>
+            <li><strong>處理方式：</strong>願望達成或過了一年後，通常會將舊達摩帶回寺院火化還願，再買一個新的。</li>
+        </ul>
+    </div>
+
+    <div class="topic-card">
+        <h3>👘 七五三文化（しちごさん）</h3>
+        <p>每年<strong>11月15日</strong>前後，日本家庭會帶著<strong>3歲、5歲、7歲</strong>的孩子前往神社參拜，感謝神明保佑孩子平安長大，並祈求未來的健康。</p>
+        
+        <h4>📌 關鍵知識</h4>
+        <ul>
+            <li><strong>年齡對象：</strong>傳統上，3歲是男女童（髮置儀式），5歲是男童（袴著儀式），7歲是女童（帶解儀式）。</li>
+            <li><strong>千歲糖（千歳飴）：</strong>參拜後父母會買長條狀的紅白千歲糖給孩子，細長的形狀象徵「長壽」，包裝袋上常印有鶴、龜、松竹梅等吉祥圖案。</li>
+            <li><strong>服裝：</strong>孩子們通常會穿上正式的和服或西式套裝。3歲女孩穿被布（ひふ），5歲男孩穿袴，7歲女孩穿正式和服。</li>
+            <li><strong>起源：</strong>習俗可追溯至平安時代的貴族儀式，江戶時代普及至民間，明治時代後定型為現在的模樣。</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ========= 練習部分 ========= -->
+<div id="quiz" class="section">
+    <div id="quiz-container">
+        <!-- 達摩 5 題 -->
+        <div class="quiz-item" data-topic="daruma" data-qid="1">
+            <div class="q"><span>達摩 1</span> 達摩不倒翁的造型，主要是象徵什麼精神？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="d1" value="A"> A. 一帆風順，永不失敗</label>
+                <label class="option"><input type="radio" name="d1" value="B"> B. 七転び八起き（跌倒七次，站起八次）</label>
+                <label class="option"><input type="radio" name="d1" value="C"> C. 財源廣進，生意興隆</label>
+                <label class="option"><input type="radio" name="d1" value="D"> D. 長命百歲，無病無痛</label>
+            </div>
+            <div class="feedback" id="fb-d1"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('d1', 'B', '達摩圓滾滾、重心在底部的設計，象徵「七転び八起き」，即使被推倒也會立刻站起來，代表不屈不撓的精神。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('d1')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="daruma" data-qid="2">
+            <div class="q"><span>達摩 2</span> 購買「祈願用」的達摩時，眼睛通常是什麼狀態？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="d2" value="A"> A. 兩眼都已畫黑</label>
+                <label class="option"><input type="radio" name="d2" value="B"> B. 兩眼都是空白的</label>
+                <label class="option"><input type="radio" name="d2" value="C"> C. 只畫了右眼</label>
+                <label class="option"><input type="radio" name="d2" value="D"> D. 只畫了左眼</label>
+            </div>
+            <div class="feedback" id="fb-d2"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('d2', 'B', '祈願用的達摩在購買時兩眼都是空白的，由許願者自己畫上左眼許願，願望實現後再畫右眼。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('d2')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="daruma" data-qid="3">
+            <div class="q"><span>達摩 3</span> 達摩許願時，應該先畫哪一隻眼睛？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="d3" value="A"> A. 達摩的左眼（面對達摩時，您的右邊）</label>
+                <label class="option"><input type="radio" name="d3" value="B"> B. 達摩的右眼（面對達摩時，您的左邊）</label>
+                <label class="option"><input type="radio" name="d3" value="C"> C. 隨便一隻都可以</label>
+                <label class="option"><input type="radio" name="d3" value="D"> D. 兩眼同時畫</label>
+            </div>
+            <div class="feedback" id="fb-d3"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('d3', 'A', '許願時先畫達摩的左眼（從達摩的角度看），願望實現後再畫右眼。這稱為「開眼」。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('d3')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="daruma" data-qid="4">
+            <div class="q"><span>達摩 4</span> 達摩臉上的眉毛和鬍鬚，分別象徵哪兩種動物？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="d4" value="A"> A. 龍與鳳</label>
+                <label class="option"><input type="radio" name="d4" value="B"> B. 鶴與龜</label>
+                <label class="option"><input type="radio" name="d4" value="C"> C. 虎與獅</label>
+                <label class="option"><input type="radio" name="d4" value="D"> D. 鯉魚與松樹</label>
+            </div>
+            <div class="feedback" id="fb-d4"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('d4', 'B', '達摩的眉毛畫成「鶴」的形狀，鬍鬚則是「龜」的形狀，兩者都象徵長壽與吉祥。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('d4')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="daruma" data-qid="5">
+            <div class="q"><span>達摩 5</span> 願望實現後，達摩通常會怎麼處理？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="d5" value="A"> A. 永遠放在家中當傳家寶</label>
+                <label class="option"><input type="radio" name="d5" value="B"> B. 丟棄到一般垃圾桶</label>
+                <label class="option"><input type="radio" name="d5" value="C"> C. 帶回寺院火化還願</label>
+                <label class="option"><input type="radio" name="d5" value="D"> D. 送給朋友繼續許願</label>
+            </div>
+            <div class="feedback" id="fb-d5"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('d5', 'C', '願望達成或經過一年後，通常會將舊達摩帶回寺院火化（供養），感謝神明保佑，然後再買新的達摩。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('d5')">重設</button>
+            </div>
+        </div>
+
+        <!-- 七五三 5 題 -->
+        <div class="quiz-item" data-topic="shichigosan" data-qid="6">
+            <div class="q"><span>七五三 1</span> 日本的七五三節，主要是慶祝哪三個年齡的孩子？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="s1" value="A"> A. 1歲、3歲、5歲</label>
+                <label class="option"><input type="radio" name="s1" value="B"> B. 3歲、5歲、7歲</label>
+                <label class="option"><input type="radio" name="s1" value="C"> C. 5歲、7歲、9歲</label>
+                <label class="option"><input type="radio" name="s1" value="D"> D. 2歲、4歲、6歲</label>
+            </div>
+            <div class="feedback" id="fb-s1"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('s1', 'B', '七五三節顧名思義，就是慶祝3歲、5歲、7歲這三個年齡層的孩子。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('s1')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="shichigosan" data-qid="7">
+            <div class="q"><span>七五三 2</span> 七五三節參拜後，父母通常會買什麼傳統糖果給孩子？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="s2" value="A"> A. 金平糖</label>
+                <label class="option"><input type="radio" name="s2" value="B"> B. 千歲糖（千歳飴）</label>
+                <label class="option"><input type="radio" name="s2" value="C"> C. 棉花糖</label>
+                <label class="option"><input type="radio" name="s2" value="D"> D. 巧克力</label>
+            </div>
+            <div class="feedback" id="fb-s2"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('s2', 'B', '千歲糖是長條狀的紅白棒棒糖，細長的形狀象徵長壽，包裝上常印有鶴與龜的圖案。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('s2')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="shichigosan" data-qid="8">
+            <div class="q"><span>七五三 3</span> 七五三節的傳統參拜日期是哪一天？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="s3" value="A"> A. 1月1日</label>
+                <label class="option"><input type="radio" name="s3" value="B"> B. 3月3日</label>
+                <label class="option"><input type="radio" name="s3" value="C"> C. 5月5日</label>
+                <label class="option"><input type="radio" name="s3" value="D"> D. 11月15日</label>
+            </div>
+            <div class="feedback" id="fb-s3"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('s3', 'D', '11月15日被認為是一年中最吉利的日子之一，因此傳統上在這天慶祝七五三。不過現代家庭常選前後的週末參拜。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('s3')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="shichigosan" data-qid="9">
+            <div class="q"><span>七五三 4</span> 在傳統的七五三儀式中，5歲的男孩會舉行什麼儀式？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="s4" value="A"> A. 髮置儀式（髪置の儀）</label>
+                <label class="option"><input type="radio" name="s4" value="B"> B. 袴著儀式（袴着の儀）</label>
+                <label class="option"><input type="radio" name="s4" value="C"> C. 帶解儀式（帯解の儀）</label>
+                <label class="option"><input type="radio" name="s4" value="D"> D. 著裳儀式（着裳の儀）</label>
+            </div>
+            <div class="feedback" id="fb-s4"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('s4', 'B', '5歲男孩舉行「袴著の儀」，首次穿上象徵成人的袴；3歲是髮置儀式，7歲女孩是帶解儀式。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('s4')">重設</button>
+            </div>
+        </div>
+
+        <div class="quiz-item" data-topic="shichigosan" data-qid="10">
+            <div class="q"><span>七五三 5</span> 七五三的習俗，最早可以追溯到哪個時代的貴族儀式？</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="s5" value="A"> A. 平安時代</label>
+                <label class="option"><input type="radio" name="s5" value="B"> B. 戰國時代</label>
+                <label class="option"><input type="radio" name="s5" value="C"> C. 江戶時代</label>
+                <label class="option"><input type="radio" name="s5" value="D"> D. 明治時代</label>
+            </div>
+            <div class="feedback" id="fb-s5"></div>
+            <div class="btn-group">
+                <button class="btn-check" onclick="checkAnswer('s5', 'A', '七五三的起源可追溯至平安時代的貴族儀式，後來在江戶時代普及到民間，明治時代定型。')">檢查答案</button>
+                <button class="btn-reset" onclick="resetQuestion('s5')">重設</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer-note">🌸 學習日本傳統文化，透過問答加深印象 🌸</div>
+
+<script>
+    // 頁籤切換
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            this.classList.add('active');
+            const tabId = this.dataset.tab;
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    // 檢查答案
+    function checkAnswer(qid, correctValue, explanation) {
+        const name = qid; 
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const fb = document.getElementById(`fb-${qid}`);
+        
+        if (!selected) {
+            fb.textContent = '⚠️ 請先選擇一個答案！';
+            fb.className = 'feedback wrong';
+            return;
+        }
+
+        if (selected.value === correctValue) {
+            fb.textContent = `✅ 正確！ ${explanation}`;
+            fb.className = 'feedback correct';
+        } else {
+            fb.textContent = `❌ 不正確。正確答案是 ${correctValue}。 ${explanation}`;
+            fb.className = 'feedback wrong';
+        }
+    }
+
+    // 重設單題
+    function resetQuestion(qid) {
+        const name = qid;
+        const radios = document.querySelectorAll(`input[name="${name}"]`);
+        radios.forEach(r => r.checked = false);
+        const fb = document.getElementById(`fb-${qid}`);
+        fb.textContent = '';
+        fb.className = 'feedback';
+    }
+</script>
+
+</body>
+</html>
